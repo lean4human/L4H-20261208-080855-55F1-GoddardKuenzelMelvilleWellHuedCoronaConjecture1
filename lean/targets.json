@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080855-55F1-GoddardKuenzelMelvilleWellHuedCoronaConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$ and a positive integer $k$, a vertex set $S$ is maximal for induced $k$-colorability if $G[S]$ admits a proper coloring with at most $k$ colors and no strict superset of $S$ induces a graph admitting such a coloring. The graph $G$ is well-hued if, for every $k\\ge 1$, all such maximal sets have the same cardinality $a_k$.\n\nFor every natural number $n\\ge 4$, a finite simple graph $G$ is connected and well-hued with $a_1=n$ and $a_2=a_1+2$ if and only if $G$ is isomorphic to the corona of the complete graph $K_n$. This corona is obtained by adding one new leaf to each vertex of $K_n$, adjacent only to that vertex.",
+          "title": "Goddard, Kuenzel and Melville’s Conjecture 1 on well-hued coronas of complete graphs",
+          "value": "The first two orders of maximal induced colorable sets determine a unique connected well-hued graph up to isomorphism when their difference is two and the first order is at least four."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单图，$k$ 为正整数。若诱导子图 $G[S]$ 能用至多 $k$ 种颜色正常着色，且顶点集 $S$ 的任何真超集所诱导的子图都不能这样着色，则称 $S$ 对诱导 $k$ 可着色性按包含关系极大。若对每个 $k\\ge 1$，所有这样的极大顶点集都有相同的大小 $a_k$，则称 $G$ 为良着色图。\n\n对每个自然数 $n\\ge 4$，有限简单图 $G$ 连通且良着色，并满足 $a_1=n$ 和 $a_2=a_1+2$，当且仅当 $G$ 同构于完全图 $K_n$ 的冠图。该冠图由 $K_n$ 的每个顶点各添一个新叶子得到，每个新叶子只与对应的原顶点相邻。",
+          "title": "Goddard、Kuenzel 与 Melville 关于良着色冠图的猜想 1",
+          "value": "当首项至少为四且前两项相差二时，极大诱导可着色顶点集的这两项大小能在同构意义下唯一确定连通良着色图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wayne Goddard",
+          "Kirsti Kuenzel",
+          "Eileen Melville"
+        ],
+        "locator": "§2.2, Conjecture 1 and Figure 2 (author PDF p. 6). Definition of well-huedness in §1 (p. 1).",
+        "path": "README.md",
+        "prior_credit": "Goddard, Kuenzel and Melville (2022) conjectured necessity for a₁ ≥ 4 in Conjecture 1 and supplied the rule in §3.2 that gives sufficiency for the corona of a complete graph on a₁ vertices. Boyer, Kuenzel, Lyle and Pellico (arXiv:2506.04993v1, 2025) proved the necessary direction for connected well-hued graphs already at a₁ ≥ 3, as stated in Theorem 2 and proved in §2.2, Theorem 3. The two results give the full characterization at a₁ ≥ 4.",
+        "revision": "0a8b02c7e4c4f44fc162779c3fdcfe4e4004f259",
+        "sha256": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab"
+      },
+      "state": "preparing",
+      "target_digest": "22eadc42e23d082a51c1ef3e4ca9e99b13d4dfacda003b2b826eb78240c14777"
+    }
+  }
 }
