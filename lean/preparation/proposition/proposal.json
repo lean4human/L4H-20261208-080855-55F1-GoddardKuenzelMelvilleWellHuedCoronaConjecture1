@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a vertex set $S$ is maximal for induced $k$-colorability if $G[S]$ admits a proper coloring with at most $k$ colors and no strict superset of $S$ induces a graph admitting such a coloring.",
+      "id": "maximal-induced-colorability",
+      "lean_fragment": "Maximal (fun T : Set V => (G.induce T).Colorable k) S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G$ is well-hued if, for every $k\\ge 1$, all such maximal sets have the same cardinality $a_k$.",
+      "id": "common-positive-orders",
+      "lean_fragment": "∀ (k : ℕ), 1 ≤ k → ∀ S : Set V,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every natural number $n\\ge 4$, a finite simple graph $G$",
+      "id": "finite-domain-and-threshold",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V) (n : ℕ), 4 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is connected and well-hued with $a_1=n$ and $a_2=a_1+2$",
+      "id": "connected-and-first-gap",
+      "lean_fragment": "G.Connected ∧\n        ∃ a : ℕ → ℕ, WellHuedCorona.HasSequence G a ∧ a 1 = n ∧ a 2 = a 1 + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This corona is obtained by adding one new leaf to each vertex of $K_n$, adjacent only to that vertex.",
+      "id": "clique-corona",
+      "lean_fragment": "| .inl i, .inl j => i ≠ j\n    | .inl i, .inr j => i = j\n    | .inr i, .inl j => j = i\n    | .inr _, .inr _ => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if and only if $G$ is isomorphic to the corona of the complete graph $K_n$.",
+      "id": "full-equivalence",
+      "lean_fragment": "↔\n      Nonempty (G ≃g WellHuedCorona.completeCorona n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0a8b02c7e4c4f44fc162779c3fdcfe4e4004f259",
+  "reading": {
+    "en": {
+      "contribution": "This target states the complete-clique-corona characterization at a₁ ≥ 4, with a fixed core order a₁.",
+      "credit": "Wayne Goddard, Kirsti Kuenzel and Eileen Melville proposed Conjecture 1 in 2022 and gave the corona rule for the converse. Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico proved the classification for connected graphs at a₁ ≥ 3 in arXiv:2506.04993v1.",
+      "motivation": "The first two maximal colorable orders constrain the structure of connected well-hued graphs.",
+      "statement": "For a finite simple graph $G$ and a positive integer $k$, a vertex set $S$ is maximal for induced $k$-colorability if $G[S]$ admits a proper coloring with at most $k$ colors and no strict superset of $S$ induces a graph admitting such a coloring. The graph $G$ is well-hued if, for every $k\\ge 1$, all such maximal sets have the same cardinality $a_k$.\n\nFor every natural number $n\\ge 4$, a finite simple graph $G$ is connected and well-hued with $a_1=n$ and $a_2=a_1+2$ if and only if $G$ is isomorphic to the corona of the complete graph $K_n$. This corona is obtained by adding one new leaf to each vertex of $K_n$, adjacent only to that vertex.",
+      "title": "Goddard, Kuenzel and Melville’s Conjecture 1 on well-hued coronas of complete graphs"
+    },
+    "zh": {
+      "contribution": "目标刻画首项至少为四且首差为二的情形，并由首项确定完全图核心的顶点数。",
+      "credit": "Wayne Goddard、Kirsti Kuenzel 与 Eileen Melville 于 2022 年提出猜想 1，并给出蕴含充分性的冠图规则。Geoffrey Boyer、Kirsti Kuenzel、Jeremy Lyle 与 Ryan Pellico 在 arXiv:2506.04993v1 证明连通图在首项至少为三时的必要性。",
+      "motivation": "极大诱导可着色顶点集的前两项共同阶数约束连通良着色图的结构。",
+      "statement": "设 $G$ 为有限简单图，$k$ 为正整数。若诱导子图 $G[S]$ 能用至多 $k$ 种颜色正常着色，且顶点集 $S$ 的任何真超集所诱导的子图都不能这样着色，则称 $S$ 对诱导 $k$ 可着色性按包含关系极大。若对每个 $k\\ge 1$，所有这样的极大顶点集都有相同的大小 $a_k$，则称 $G$ 为良着色图。\n\n对每个自然数 $n\\ge 4$，有限简单图 $G$ 连通且良着色，并满足 $a_1=n$ 和 $a_2=a_1+2$，当且仅当 $G$ 同构于完全图 $K_n$ 的冠图。该冠图由 $K_n$ 的每个顶点各添一个新叶子得到，每个新叶子只与对应的原顶点相邻。",
+      "title": "Goddard、Kuenzel 与 Melville 关于良着色冠图的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080855-55F1-GoddardKuenzelMelvilleWellHuedCoronaConjecture1",
+  "review_scope": {
+    "boundary_cases": "The first threshold is n = 4. The case k = 1 uses independent sets, k = 2 uses bipartite induced sets, and k ≥ n uses all vertices on the corona.",
+    "correspondence": {
+      "conclusion": "The graph is isomorphic to the corona of K_n exactly when the left-hand conditions hold.",
+      "correspondence": "The set-order Maximal and proper Colorable on the induced graph give the source’s maximal sets, and finiteness supplies existence. Core–leaf pairs determine the corona’s first order, and the clique and private leaves determine all later orders. Graph isomorphism preserves these properties.",
+      "definitions": "The source tests inclusion-maximal induced k-colorable vertex sets for every positive k. The corona attaches one private leaf to each core vertex.",
+      "hypotheses": "The graph is finite and simple. The left side requires connectedness, well-huedness and a₂ = a₁ + 2 with a₁ = n ≥ 4.",
+      "reviewer": "site-review-I9jY1Y7RBDChSnpG5aDzWa6d65-wCFWw0NHM4LZzyAg",
+      "scope": "This is the original threshold and full classification with its known converse. Boyer et al. v1, Theorem 2 states the stronger connected threshold. The theorem’s proof is in §2.2. The distinct first-gap existence and independent-order-two questions use different hypotheses.",
+      "source_statement": "Goddard, Kuenzel and Melville (2022), Well-hued graphs, DOI 10.1016/j.dam.2022.06.010, §2.2 Conjecture 1 and Figure 2, author PDF p. 6. See §1 p. 1 and §3.2 p. 7 for the definitions and the converse."
+    },
+    "dependencies": "The 2022 paper supplies the definition, Conjecture 1 and the corona rule. The 2025 fixed preprint supplies the written proof under connectedness. Mathlib supplies the graph, set, colorability and order definitions.",
+    "domains": "Natural numbers, finite vertex types, finite simple graphs, and all subsets of their vertices. Every finite isomorphism type is represented.",
+    "nonvacuity": "A maximal colorable subset exists for each k in a finite graph. The complete-graph corona has explicit left-side witnesses for every n ≥ 4.",
+    "preparer": "site-publication-0a8b02c7e4c4f44fc162779c3fdcfe4e4004f259",
+    "reviewer": "site-review-I9jY1Y7RBDChSnpG5aDzWa6d65-wCFWw0NHM4LZzyAg",
+    "source_sha256": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab",
+    "target_digest": "22eadc42e23d082a51c1ef3e4ca9e99b13d4dfacda003b2b826eb78240c14777"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wayne Goddard",
+      "Kirsti Kuenzel",
+      "Eileen Melville"
+    ],
+    "locator": "§2.2, Conjecture 1 and Figure 2 (author PDF p. 6). Definition of well-huedness in §1 (p. 1).",
+    "path": "README.md",
+    "prior_credit": "Goddard, Kuenzel and Melville (2022) conjectured necessity for a₁ ≥ 4 in Conjecture 1 and supplied the rule in §3.2 that gives sufficiency for the corona of a complete graph on a₁ vertices. Boyer, Kuenzel, Lyle and Pellico (arXiv:2506.04993v1, 2025) proved the necessary direction for connected well-hued graphs already at a₁ ≥ 3, as stated in Theorem 2 and proved in §2.2, Theorem 3. The two results give the full characterization at a₁ ≥ 4.",
+    "revision": "0a8b02c7e4c4f44fc162779c3fdcfe4e4004f259",
+    "sha256": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab"
+  },
+  "source_digest": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab",
+  "sources": {
+    "README.md": {
+      "sha256": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\n/-- At every positive color count, all inclusion-maximal induced colorable\nvertex sets have the order specified by the sequence. -/\ndef WellHuedCorona.HasSequence {V : Type} (G : SimpleGraph V) (a : ℕ → ℕ) : Prop :=\n  ∀ (k : ℕ), 1 ≤ k → ∀ S : Set V,\n    Maximal (fun T : Set V => (G.induce T).Colorable k) S → S.ncard = a k\n\n/-- The left copy is the complete graph K_n. The right copy has one leaf\nper vertex, adjacent only to the left vertex with the same index. -/\ndef WellHuedCorona.completeCorona (n : ℕ) : SimpleGraph (Fin n ⊕ Fin n) where\n  Adj\n    | .inl i, .inl j => i ≠ j\n    | .inl i, .inr j => i = j\n    | .inr i, .inl j => j = i\n    | .inr _, .inr _ => False\n  symm := by\n    constructor\n    intro x y\n    rcases x with i | i <;> rcases y with j | j\n    · exact Ne.symm\n    all_goals exact id\n  loopless := by\n    constructor\n    rintro (i | i) <;> simp\n\n/-- Goddard, Kuenzel and Melville's Conjecture 1 with the known converse. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (n : ℕ), 4 ≤ n →\n    ((G.Connected ∧\n        ∃ a : ℕ → ℕ, WellHuedCorona.HasSequence G a ∧ a 1 = n ∧ a 2 = a 1 + 2) ↔\n      Nonempty (G ≃g WellHuedCorona.completeCorona n))\n",
+    "state": "preparing",
+    "target_digest": "22eadc42e23d082a51c1ef3e4ca9e99b13d4dfacda003b2b826eb78240c14777"
+  },
+  "target_id": "proposition"
+}

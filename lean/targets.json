@@ -24,6 +24,30 @@
           "value": "当首项至少为四且前两项相差二时，极大诱导可着色顶点集的这两项大小能在同构意义下唯一确定连通良着色图。"
         }
       },
+      "review": {
+        "boundary_cases": "The first threshold is n = 4. The case k = 1 uses independent sets, k = 2 uses bipartite induced sets, and k ≥ n uses all vertices on the corona.",
+        "correspondence": {
+          "conclusion": "The graph is isomorphic to the corona of K_n exactly when the left-hand conditions hold.",
+          "correspondence": "The set-order Maximal and proper Colorable on the induced graph give the source’s maximal sets, and finiteness supplies existence. Core–leaf pairs determine the corona’s first order, and the clique and private leaves determine all later orders. Graph isomorphism preserves these properties.",
+          "definitions": "The source tests inclusion-maximal induced k-colorable vertex sets for every positive k. The corona attaches one private leaf to each core vertex.",
+          "hypotheses": "The graph is finite and simple. The left side requires connectedness, well-huedness and a₂ = a₁ + 2 with a₁ = n ≥ 4.",
+          "reviewer": "site-review-I9jY1Y7RBDChSnpG5aDzWa6d65-wCFWw0NHM4LZzyAg",
+          "scope": "This is the original threshold and full classification with its known converse. Boyer et al. v1, Theorem 2 states the stronger connected threshold. The theorem’s proof is in §2.2. The distinct first-gap existence and independent-order-two questions use different hypotheses.",
+          "source_statement": "Goddard, Kuenzel and Melville (2022), Well-hued graphs, DOI 10.1016/j.dam.2022.06.010, §2.2 Conjecture 1 and Figure 2, author PDF p. 6. See §1 p. 1 and §3.2 p. 7 for the definitions and the converse."
+        },
+        "dependencies": "The 2022 paper supplies the definition, Conjecture 1 and the corona rule. The 2025 fixed preprint supplies the written proof under connectedness. Mathlib supplies the graph, set, colorability and order definitions.",
+        "domains": "Natural numbers, finite vertex types, finite simple graphs, and all subsets of their vertices. Every finite isomorphism type is represented.",
+        "evidence": {
+          "audit_sha256": "8eaa619321ad889b412f76da8f170e47559ad30b6d5266d8b112303c67c40890",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee2c42249514c25d70e23e0a7378cdd2846893ff688b2c906f146d9b637f7531"
+        },
+        "nonvacuity": "A maximal colorable subset exists for each k in a finite graph. The complete-graph corona has explicit left-side witnesses for every n ≥ 4.",
+        "preparer": "site-publication-0a8b02c7e4c4f44fc162779c3fdcfe4e4004f259",
+        "reviewer": "site-review-I9jY1Y7RBDChSnpG5aDzWa6d65-wCFWw0NHM4LZzyAg",
+        "source_sha256": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab",
+        "target_digest": "22eadc42e23d082a51c1ef3e4ca9e99b13d4dfacda003b2b826eb78240c14777"
+      },
       "source": {
         "authors": [
           "Wayne Goddard",
@@ -36,7 +60,7 @@
         "revision": "0a8b02c7e4c4f44fc162779c3fdcfe4e4004f259",
         "sha256": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22eadc42e23d082a51c1ef3e4ca9e99b13d4dfacda003b2b826eb78240c14777"
     }
   }
