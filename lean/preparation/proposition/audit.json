@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At one color the admissible subsets are the independent sets.",
+      "clause": "maximal-induced-colorability",
+      "conclusion": "A strict extension can choose its own coloring. Single-vertex extensions suffice by restriction of a coloring from any larger extension.",
+      "definitions": "The induced graph has vertex subtype T with the inherited adjacency. Colorable k means existence of a proper coloring into Fin k. Maximal uses inclusion on Set V.",
+      "dependencies": "Goddard, Kuenzel and Melville, §1, author PDF p. 1, and Mathlib’s induce, Colorable and Maximal.",
+      "hypotheses": "Finiteness of V gives finiteness of the family of subsets.",
+      "nonvacuity": "The empty set is colorable and the finite family has an inclusion-maximal member at every k. This was checked in Lean.",
+      "quantifiers": "Every vertex subset is tested at every positive color count.",
+      "scope_and_credit": "This is the original notion of maximal induced colorability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value a 0 is unrestricted. At or above the chromatic number the whole vertex set is the unique maximal set.",
+      "clause": "common-positive-orders",
+      "conclusion": "Each inclusion-maximal k-colorable set has cardinality a k.",
+      "definitions": "Set.ncard gives natural cardinality for every subset of a finite vertex type.",
+      "dependencies": "Goddard, Kuenzel and Melville, §1, author PDF p. 1.",
+      "hypotheses": "The HasSequence premise checks every positive number of colors.",
+      "nonvacuity": "Maximal sets exist for every k by the finite-set argument.",
+      "quantifiers": "The same function a gives a common order at each positive k across all maximal vertex sets.",
+      "scope_and_credit": "The full well-hued condition from the source is retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint n = 4 is included. Boyer et al. later reach n = 3 under connectedness.",
+      "clause": "finite-domain-and-threshold",
+      "conclusion": "The target ranges over every finite graph isomorphism type for each admissible n.",
+      "definitions": "Fintype V models finiteness. SimpleGraph uses symmetric irreflexive adjacency.",
+      "dependencies": "Goddard, Kuenzel and Melville, §2.2, Conjecture 1, and Boyer et al. v1, Theorem 2.",
+      "hypotheses": "The threshold 4 ≤ n applies to the whole equivalence.",
+      "nonvacuity": "The corona of K₄ has eight vertices and first two maximal orders four and six.",
+      "quantifiers": "Every finite simple graph and every admissible first order are quantified universally.",
+      "scope_and_credit": "The formal threshold is the 2022 conjecture’s threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gap is exactly two and the source asks about connected graphs.",
+      "clause": "connected-and-first-gap",
+      "conclusion": "These are the conditions in the paper for the classification, with n naming a₁.",
+      "definitions": "G.Connected requires a nonempty graph with reachability between all vertices.",
+      "dependencies": "Goddard, Kuenzel and Melville, Conjecture 1 and §3.2. Boyer et al. v1, Theorem 2 and §2.2.",
+      "hypotheses": "Connectedness, well-huedness, a 1 = n and a 2 = a 1 + 2 are all required on the left.",
+      "nonvacuity": "For every n ≥ 4 the corona has these conditions, by the explicit count.",
+      "quantifiers": "The sequence is existentially quantified for each G and n. Its first terms are then determined by the maximal-set orders.",
+      "scope_and_credit": "The original conjecture and the later proof are credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 4 the construction gives four core vertices and four leaves.",
+      "clause": "clique-corona",
+      "conclusion": "The graph is the standard corona of K_n.",
+      "definitions": "The left copy is a clique. A right vertex is adjacent only to its left counterpart. The right copy is independent.",
+      "dependencies": "Goddard, Kuenzel and Melville, Figure 2 and §3.2, author PDF pp. 6–7.",
+      "hypotheses": "The sum type keeps core and leaf vertices distinct.",
+      "nonvacuity": "The graph exists for each n. Its four adjacency clauses reduce definitionally in the independent Lean check.",
+      "quantifiers": "Both copies of Fin n have exactly one vertex at each index.",
+      "scope_and_credit": "The corona construction is taken from the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k ≥ 2, each maximal k-colorable induced set contains all leaves and min(k,n) core vertices. This includes the full-graph regime k ≥ n.",
+      "clause": "full-equivalence",
+      "conclusion": "Necessity gives a clique corona. Its core has order a₁ because each maximal independent set picks one vertex from each core–leaf pair. The converse follows from the source’s corona rule.",
+      "definitions": "Nonempty of the graph isomorphism type asserts an adjacency-preserving bijection exists.",
+      "dependencies": "Goddard, Kuenzel and Melville, Conjecture 1 and §3.2. Boyer, Kuenzel, Lyle and Pellico, arXiv:2506.04993v1, Theorems 2 and 3.",
+      "hypotheses": "The original connectedness and exact sequence conditions are on the left.",
+      "nonvacuity": "The corona is connected. The sequence a₁ = n and a_k = n + min(k,n) for k ≥ 2 witnesses the converse.",
+      "quantifiers": "The equivalence is asserted for each finite G and each natural n ≥ 4.",
+      "scope_and_credit": "The 2022 conjecture supplies necessity as the original question and §3.2 supplies the converse. The 2025 paper gives a written proof of necessity with connectedness and a₁ ≥ 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee2c42249514c25d70e23e0a7378cdd2846893ff688b2c906f146d9b637f7531",
+  "repository": "lean4human/L4H-20261208-080855-55F1-GoddardKuenzelMelvilleWellHuedCoronaConjecture1",
+  "reviewer_operation": "site-review-I9jY1Y7RBDChSnpG5aDzWa6d65-wCFWw0NHM4LZzyAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese publication text and the fixed Lean proposition retain every condition of Conjecture 1. The original §3.2 rule gives the reverse implication and the equality of the core order and a₁, so the equivalence asks exactly for the original unresolved direction. Connectedness remains explicit, as in the original and Boyer et al. v1 Theorem 2. The frozen Target.lean matches the production SHA-256 and compiles against the pinned Lean and Mathlib environment.",
+  "source_digest": "73a0c058034aac9a09ccd448a68d12f5bcf8aca921ef9e76024b4a988c402bab",
+  "target_id": "proposition"
+}
